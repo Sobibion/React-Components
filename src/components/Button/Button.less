@@ -1,0 +1,442 @@
+@import '../../styles/variables.less';
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: @border-width-base @border-style-base transparent;
+  border-radius: @button-border-radius;
+  font-family: @font-family-base;
+  font-weight: @button-font-weight;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  transition: @transition-base;
+  outline: none;
+  overflow: hidden;
+  
+  &:focus {
+    outline: none;
+  }
+  
+  &:active {
+    transform: translateY(1px);
+  }
+
+  // 尺寸
+  &--small {
+    height: @button-height-sm;
+    padding: 0 @button-padding-horizontal-sm;
+    font-size: @font-size-xs;
+    line-height: @line-height-sm;
+  }
+  
+  &--medium {
+    height: @button-height-base;
+    padding: 0 @button-padding-horizontal-base;
+    font-size: @font-size-sm;
+    line-height: @line-height-base;
+  }
+  
+  &--large {
+    height: @button-height-lg;
+    padding: 0 @button-padding-horizontal-lg;
+    font-size: @font-size-base;
+    line-height: @line-height-lg;
+  }
+
+  // 形状
+  &--round {
+    border-radius: 100px;
+  }
+  
+  &--circle {
+    width: @button-height-base;
+    height: @button-height-base;
+    padding: 0;
+    border-radius: 50%;
+    
+    &.btn--small {
+      width: @button-height-sm;
+      height: @button-height-sm;
+    }
+    
+    &.btn--large {
+      width: @button-height-lg;
+      height: @button-height-lg;
+    }
+  }
+
+  // 块级按钮
+  &--block {
+    display: flex;
+    width: 100%;
+  }
+
+  // 图标按钮
+  &--icon-only {
+    .btn__text {
+      display: none;
+    }
+  }
+
+  &--has-icon {
+    &.btn--icon-left {
+      .btn__icon {
+        margin-right: @spacing-xs;
+      }
+    }
+    
+    &.btn--icon-right {
+      .btn__icon {
+        margin-left: @spacing-xs;
+      }
+    }
+  }
+
+  // 加载状态
+  &--loading {
+    cursor: not-allowed;
+    opacity: 0.6;
+    
+    .btn__loading-icon {
+      width: 14px;
+      height: 14px;
+      margin-right: @spacing-xs;
+      border: 2px solid;
+      border-color: transparent currentColor transparent transparent;
+      border-radius: 50%;
+      animation: btn-loading-spin 1s linear infinite;
+    }
+  }
+
+  // 禁用状态
+  &--disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    
+    &:hover,
+    &:focus,
+    &:active {
+      transform: none;
+    }
+  }
+
+  // 变体样式
+  &--primary {
+    &.btn--filled {
+      background-color: @primary-color;
+      border-color: @primary-color;
+      color: @white;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: lighten(@primary-color, 10%);
+        border-color: lighten(@primary-color, 10%);
+      }
+    }
+    
+    &.btn--outlined {
+      background-color: transparent;
+      border-color: @primary-color;
+      color: @primary-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: @primary-color;
+        color: @white;
+      }
+    }
+    
+    &.btn--text {
+      background-color: transparent;
+      border-color: transparent;
+      color: @primary-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: fade(@primary-color, 10%);
+      }
+    }
+    
+    &.btn--ghost {
+      background-color: fade(@primary-color, 10%);
+      border-color: transparent;
+      color: @primary-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: fade(@primary-color, 20%);
+      }
+    }
+  }
+
+  &--secondary {
+    &.btn--filled {
+      background-color: @secondary-color;
+      border-color: @secondary-color;
+      color: @white;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: lighten(@secondary-color, 10%);
+        border-color: lighten(@secondary-color, 10%);
+      }
+    }
+    
+    &.btn--outlined {
+      background-color: transparent;
+      border-color: @secondary-color;
+      color: @secondary-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: @secondary-color;
+        color: @white;
+      }
+    }
+    
+    &.btn--text {
+      background-color: transparent;
+      border-color: transparent;
+      color: @secondary-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: fade(@secondary-color, 10%);
+      }
+    }
+    
+    &.btn--ghost {
+      background-color: fade(@secondary-color, 10%);
+      border-color: transparent;
+      color: @secondary-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: fade(@secondary-color, 20%);
+      }
+    }
+  }
+
+  &--success {
+    &.btn--filled {
+      background-color: @success-color;
+      border-color: @success-color;
+      color: @white;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: lighten(@success-color, 10%);
+        border-color: lighten(@success-color, 10%);
+      }
+    }
+    
+    &.btn--outlined {
+      background-color: transparent;
+      border-color: @success-color;
+      color: @success-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: @success-color;
+        color: @white;
+      }
+    }
+    
+    &.btn--text {
+      background-color: transparent;
+      border-color: transparent;
+      color: @success-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: fade(@success-color, 10%);
+      }
+    }
+    
+    &.btn--ghost {
+      background-color: fade(@success-color, 10%);
+      border-color: transparent;
+      color: @success-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: fade(@success-color, 20%);
+      }
+    }
+  }
+
+  &--warning {
+    &.btn--filled {
+      background-color: @warning-color;
+      border-color: @warning-color;
+      color: @white;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: lighten(@warning-color, 10%);
+        border-color: lighten(@warning-color, 10%);
+      }
+    }
+    
+    &.btn--outlined {
+      background-color: transparent;
+      border-color: @warning-color;
+      color: @warning-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: @warning-color;
+        color: @white;
+      }
+    }
+    
+    &.btn--text {
+      background-color: transparent;
+      border-color: transparent;
+      color: @warning-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: fade(@warning-color, 10%);
+      }
+    }
+    
+    &.btn--ghost {
+      background-color: fade(@warning-color, 10%);
+      border-color: transparent;
+      color: @warning-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: fade(@warning-color, 20%);
+      }
+    }
+  }
+
+  &--error {
+    &.btn--filled {
+      background-color: @error-color;
+      border-color: @error-color;
+      color: @white;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: lighten(@error-color, 10%);
+        border-color: lighten(@error-color, 10%);
+      }
+    }
+    
+    &.btn--outlined {
+      background-color: transparent;
+      border-color: @error-color;
+      color: @error-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: @error-color;
+        color: @white;
+      }
+    }
+    
+    &.btn--text {
+      background-color: transparent;
+      border-color: transparent;
+      color: @error-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: fade(@error-color, 10%);
+      }
+    }
+    
+    &.btn--ghost {
+      background-color: fade(@error-color, 10%);
+      border-color: transparent;
+      color: @error-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: fade(@error-color, 20%);
+      }
+    }
+  }
+
+  &--info {
+    &.btn--filled {
+      background-color: @info-color;
+      border-color: @info-color;
+      color: @white;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: lighten(@info-color, 10%);
+        border-color: lighten(@info-color, 10%);
+      }
+    }
+    
+    &.btn--outlined {
+      background-color: transparent;
+      border-color: @info-color;
+      color: @info-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: @info-color;
+        color: @white;
+      }
+    }
+    
+    &.btn--text {
+      background-color: transparent;
+      border-color: transparent;
+      color: @info-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: fade(@info-color, 10%);
+      }
+    }
+    
+    &.btn--ghost {
+      background-color: fade(@info-color, 10%);
+      border-color: transparent;
+      color: @info-color;
+      
+      &:hover:not(.btn--disabled):not(.btn--loading) {
+        background-color: fade(@info-color, 20%);
+      }
+    }
+  }
+
+  // 内容元素
+  &__text {
+    display: inline-block;
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__loading-icon {
+    display: inline-block;
+    flex-shrink: 0;
+  }
+}
+
+// 加载动画
+@keyframes btn-loading-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// 响应式设计
+@media (max-width: @breakpoint-sm) {
+  .btn {
+    &--small {
+      height: @button-height-sm - 2px;
+      padding: 0 @button-padding-horizontal-sm - 2px;
+      font-size: @font-size-xs - 1px;
+    }
+    
+    &--medium {
+      height: @button-height-base - 2px;
+      padding: 0 @button-padding-horizontal-base - 2px;
+      font-size: @font-size-sm - 1px;
+    }
+    
+    &--large {
+      height: @button-height-lg - 2px;
+      padding: 0 @button-padding-horizontal-lg - 2px;
+      font-size: @font-size-base - 1px;
+    }
+  }
+} 

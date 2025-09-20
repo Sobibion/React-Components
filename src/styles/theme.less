@@ -1,0 +1,144 @@
+@import './variables.less';
+
+// 默认主题
+.theme-default {
+  --primary-color: @primary-color;
+  --secondary-color: @secondary-color;
+  --success-color: @success-color;
+  --warning-color: @warning-color;
+  --error-color: @error-color;
+  --info-color: @info-color;
+  
+  --text-color: @gray-9;
+  --text-secondary: @gray-7;
+  --text-disabled: @gray-5;
+  
+  --bg-color: @white;
+  --bg-secondary: @gray-1;
+  --bg-disabled: @gray-2;
+  
+  --border-color: @border-color-base;
+  --border-radius: @border-radius-base;
+  
+  --shadow-sm: @shadow-sm;
+  --shadow-base: @shadow-base;
+  --shadow-lg: @shadow-lg;
+}
+
+// 暗黑主题
+.theme-dark {
+  --primary-color: #3b82f6;
+  --secondary-color: #8b5cf6;
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+  --info-color: #06b6d4;
+  
+  --text-color: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-disabled: #64748b;
+  
+  --bg-color: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-disabled: #334155;
+  
+  --border-color: #475569;
+  --border-radius: @border-radius-base;
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-base: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.4), 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+// 主题切换
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// 深色模式媒体查询
+@media (prefers-color-scheme: dark) {
+  body:not(.theme-default) {
+    .theme-dark();
+  }
+}
+
+// CSS变量支持
+.theme-variables {
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  border-color: var(--border-color);
+  
+  .btn {
+    &--primary {
+      &.btn--filled {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+      }
+      
+      &.btn--outlined {
+        color: var(--primary-color);
+        border-color: var(--primary-color);
+      }
+    }
+    
+    &--secondary {
+      &.btn--filled {
+        background-color: var(--secondary-color);
+        border-color: var(--secondary-color);
+      }
+      
+      &.btn--outlined {
+        color: var(--secondary-color);
+        border-color: var(--secondary-color);
+      }
+    }
+    
+    &--success {
+      &.btn--filled {
+        background-color: var(--success-color);
+        border-color: var(--success-color);
+      }
+      
+      &.btn--outlined {
+        color: var(--success-color);
+        border-color: var(--success-color);
+      }
+    }
+    
+    &--warning {
+      &.btn--filled {
+        background-color: var(--warning-color);
+        border-color: var(--warning-color);
+      }
+      
+      &.btn--outlined {
+        color: var(--warning-color);
+        border-color: var(--warning-color);
+      }
+    }
+    
+    &--error {
+      &.btn--filled {
+        background-color: var(--error-color);
+        border-color: var(--error-color);
+      }
+      
+      &.btn--outlined {
+        color: var(--error-color);
+        border-color: var(--error-color);
+      }
+    }
+    
+    &--info {
+      &.btn--filled {
+        background-color: var(--info-color);
+        border-color: var(--info-color);
+      }
+      
+      &.btn--outlined {
+        color: var(--info-color);
+        border-color: var(--info-color);
+      }
+    }
+  }
+} 

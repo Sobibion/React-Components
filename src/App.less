@@ -1,0 +1,161 @@
+@import './styles/variables.less';
+
+.app {
+  min-height: 100vh;
+  font-family: @font-family-base;
+  
+  &-header {
+    background: linear-gradient(135deg, @primary-color, lighten(@primary-color, 20%));
+    color: @white;
+    padding: @spacing-xl @spacing-base;
+    text-align: center;
+    box-shadow: @shadow-base;
+    
+    h1 {
+      margin: 0 0 @spacing-sm 0;
+      font-size: @font-size-xxl;
+      font-weight: 700;
+    }
+    
+    p {
+      margin: 0;
+      font-size: @font-size-lg;
+      opacity: 0.9;
+    }
+  }
+  
+  &-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: @spacing-xl @spacing-base;
+  }
+}
+
+.demo-section {
+  margin-bottom: @spacing-xxl;
+  
+  h2 {
+    margin: 0 0 @spacing-lg 0;
+    font-size: @font-size-xl;
+    font-weight: 600;
+    color: @gray-9;
+    border-bottom: 2px solid @gray-3;
+    padding-bottom: @spacing-sm;
+  }
+  
+  h3 {
+    margin: @spacing-lg 0 @spacing-base 0;
+    font-size: @font-size-lg;
+    font-weight: 500;
+    color: @gray-8;
+  }
+  
+  p {
+    margin: 0 0 @spacing-base 0;
+    color: @gray-7;
+    line-height: @line-height-lg;
+  }
+  
+  ul {
+    margin: 0;
+    padding-left: @spacing-lg;
+    
+    li {
+      margin-bottom: @spacing-sm;
+      color: @gray-7;
+      line-height: @line-height-lg;
+      
+      code {
+        background: @gray-2;
+        padding: 2px 6px;
+        border-radius: @border-radius-sm;
+        font-family: @font-family-mono;
+        font-size: @font-size-sm;
+        color: @primary-color;
+      }
+    }
+  }
+}
+
+.demo-grid {
+  display: grid;
+  gap: @spacing-xl;
+}
+
+.demo-row {
+  background: @white;
+  border: @border-width-base @border-style-base @border-color-base;
+  border-radius: @border-radius-base;
+  padding: @spacing-lg;
+  box-shadow: @shadow-sm;
+  transition: @transition-base;
+  
+  &:hover {
+    box-shadow: @shadow-base;
+  }
+}
+
+.demo-buttons {
+  display: flex;
+  gap: @spacing-base;
+  flex-wrap: wrap;
+  align-items: center;
+  
+  // 对于block按钮，改为垂直布局
+  &:has(.btn--block) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+// 响应式设计
+@media (max-width: @breakpoint-sm) {
+  .app {
+    &-header {
+      padding: @spacing-lg @spacing-base;
+      
+      h1 {
+        font-size: @font-size-xl;
+      }
+      
+      p {
+        font-size: @font-size-base;
+      }
+    }
+    
+    &-main {
+      padding: @spacing-lg @spacing-base;
+    }
+  }
+  
+  .demo-section {
+    margin-bottom: @spacing-xl;
+    
+    h2 {
+      font-size: @font-size-lg;
+    }
+    
+    h3 {
+      font-size: @font-size-base;
+    }
+  }
+  
+  .demo-row {
+    padding: @spacing-base;
+  }
+  
+  .demo-buttons {
+    gap: @spacing-sm;
+  }
+}
+
+@media (max-width: @breakpoint-xs) {
+  .demo-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    
+    .btn:not(.btn--block) {
+      width: 100%;
+    }
+  }
+} 
